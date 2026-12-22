@@ -1,0 +1,48 @@
+{
+  "name": "chess-game-analyzer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "setup:engine": "node scripts/copy-engine.mjs",
+    "build:openings": "node scripts/build-openings.mjs",
+    "predev": "npm run setup:engine",
+    "dev": "vite",
+    "prebuild": "npm run setup:engine",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e.mjs",
+    "typecheck": "tsc --noEmit",
+    "puzzles:full": "node --max-old-space-size=6000 scripts/build-puzzles.mjs --full"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "chess.js": "^1.4.0",
+    "chessground": "^9.2.1",
+    "express": "^5.3.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "stockfish": "^19.0.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

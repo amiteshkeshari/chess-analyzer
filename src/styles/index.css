@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+@import 'chessground/assets/chessground.base.css';
+@import 'chessground/assets/chessground.cburnett.css';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --color-bg: #181a18;
+  --color-panel: #212421;
+  --color-raised: #2b2f2b;
+  --color-line: #3a3f3a;
+  --color-ink: #eceee9;
+  --color-dim: #a9b0a6;
+  --color-accent: #86b84f;
+  --color-accent-ink: #14160f;
+  --color-brilliant: #2cc4b0;
+  --color-great: #6ea3d8;
+  --color-best: #86b84f;
+  --color-excellent: #a5c25e;
+  --color-good: #a3b39b;
+  --color-book: #cfa27a;
+  --color-inaccuracy: #f0c43c;
+  --color-mistake: #f0954a;
+  --color-blunder: #ea5545;
+}
+
+:root { color-scheme: dark; }
+body { @apply bg-bg text-ink font-sans antialiased; font-variant-numeric: tabular-nums; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.scroll { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-raised px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-line disabled:opacity-40 disabled:hover:bg-raised;
+}
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-ink transition-colors hover:bg-[#96c85f] disabled:opacity-40;
+}
+@utility field {
+  @apply w-full rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink placeholder:text-dim/70;
+}
+
+/* Board */
+.cg-wrap { width: 100%; height: 100%; }
+cg-board {
+  background-color: #e4e7d5;
+  background-image: conic-gradient(#64885a 25%, transparent 0 50%, #64885a 0 75%, transparent 0);
+  background-size: 25% 25%;
+  background-position: 0 0;
+  border-radius: 4px;
+}
+cg-board square.last-move { background-color: rgb(236 214 72 / 0.48); }
+cg-board square.last-capture { box-shadow: inset 0 0 0 4px rgb(236 180 60 / 0.95); }
+cg-board square.threatened { box-shadow: inset 0 0 0 3px rgb(234 85 69 / 0.85); }
+cg-board square.selected { background-color: rgb(134 184 79 / 0.65); }
+cg-board square.move-dest { background: radial-gradient(rgb(20 30 15 / 0.38) 21%, transparent 22%); }
+cg-board square.oc.move-dest { background: radial-gradient(transparent 0 78%, rgb(20 30 15 / 0.38) 79%); }
+cg-board square.move-dest:hover { background-color: rgb(134 184 79 / 0.45); }
+cg-board square.check { background: radial-gradient(rgb(235 50 35) 10%, rgb(235 50 35 / 0.75) 45%, transparent 75%); }
+.cg-wrap coords { font-family: var(--font-sans); font-weight: 600; font-size: 11px; opacity: 1; z-index: 1; }
+.cg-wrap coords.files { bottom: 0; left: 0; text-transform: none; text-align: right; }
+.cg-wrap coords.files coord { flex: 1 1 0; padding-right: 4px; }
+.cg-wrap coords.ranks { left: 3px; top: 0; }
+.cg-wrap coords.ranks coord { flex: 1 1 0; transform: none; padding-top: 2px; }
+.orientation-white coords :nth-child(odd), .orientation-black coords :nth-child(even) { color: #e4e7d5; }
+.orientation-white coords :nth-child(even), .orientation-black coords :nth-child(odd) { color: #55774c; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
